@@ -45,6 +45,7 @@
     contact: () => [
       [`mail     ${EMAIL}`],
       ['github   ibrokhimjalolov'],
+      ['telegram @ibrohimjalolov'],
       ['linkedin ibrokhimjalolov'],
     ],
     resume: () => [['resume.pdf — link coming soon', 'muted']],
@@ -137,6 +138,7 @@
     { label: 'Run: sudo hire ibrokhim', hint: 'shell', href: '#shell', cmd: 'sudo hire ibrokhim' },
     { label: 'Email Ibrokhim', hint: 'email', href: `mailto:${EMAIL}` },
     { label: 'GitHub', hint: 'github.com', href: 'https://github.com/ibrokhimjalolov' },
+    { label: 'Telegram', hint: 't.me', href: 'https://t.me/ibrohimjalolov' },
     { label: 'LinkedIn', hint: 'linkedin.com', href: 'https://linkedin.com/in/ibrokhimjalolov' },
   ];
 
