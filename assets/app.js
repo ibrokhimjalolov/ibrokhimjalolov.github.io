@@ -126,6 +126,7 @@
   let shown = [];
 
   const ITEMS = [
+    { label: 'About', hint: 'section', href: '#about' },
     { label: 'Work', hint: 'section', href: '#work' },
     { label: 'Awards and ICPC', hint: 'section', href: '#awards' },
     { label: 'LeetCode activity', hint: 'section', href: '#leetcode' },
