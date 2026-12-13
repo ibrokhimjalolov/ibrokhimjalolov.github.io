@@ -1,8 +1,10 @@
 # ibrokh.im
 
-Personal site of Ibrokhim Jalolov — a terminal-style portfolio.
+Personal site of Ibrokhim Jalolov.
 
-- **Zero build.** Plain HTML, CSS and JS. Cloudflare Pages serves the repo root as-is.
+- **Zero build to deploy.** Plain HTML, CSS and JS; the two bundles in `assets/` are committed. Cloudflare Pages serves the repo root as-is.
+- **3D hero** (three.js): a graph that keeps solving its own shortest path — Dijkstra explores, then the answer is traced in saffron. Pauses off-screen; one static frame with reduced motion.
+- **Scroll motion** (GSAP ScrollTrigger): the career rail draws as you read, and the hero camera pulls back as you scroll away.
 - **Interactive shell** (`help`, `whoami`, `ls projects`, `cat now.md`, `leetcode`, `contact`, …) with tap-to-run chips for mobile.
 - **⌘K / Ctrl+K command palette** for jumping between sections.
 - **LeetCode activity** synced hourly by GitHub Actions into `data/leetcode.json`.
@@ -13,6 +15,9 @@ Personal site of Ibrokhim Jalolov — a terminal-style portfolio.
 index.html                         page markup (works without JS)
 assets/style.css                   styles
 assets/app.js                      shell, palette, LeetCode rendering
+assets/scene.js, assets/motion.js  built bundles (do not edit)
+src/scene.js                       three.js hero source
+src/motion.js                      GSAP entrance + scroll source
 data/leetcode.json                 last good LeetCode snapshot
 scripts/sync_leetcode.py           fetches public stats (stdlib only)
 .github/workflows/leetcode-sync.yml  hourly cron → commits the snapshot
@@ -23,6 +28,7 @@ _headers                           Cloudflare Pages headers
 ## Run locally
 
 ```bash
+npm install && npm run build   # only after editing src/
 python3 -m http.server 8000
 # open http://localhost:8000
 ```

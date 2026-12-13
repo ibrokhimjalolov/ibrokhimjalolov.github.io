@@ -8,205 +8,235 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ibrokhim Jalolov — software engineer">
   <meta property="og:description" content="LLM infrastructure, production ML and backend systems. Tashkent, Uzbekistan.">
-  <meta name="theme-color" content="#0B0D0C">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B0D0C'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%237CF08A'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#101B3D">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101B3D'/%3E%3Cpath d='M8 23 L14 9 L24 15 L17 24 Z' fill='none' stroke='%2349C6B7' stroke-width='1.6'/%3E%3Cpath d='M8 23 L17 24 L24 15' fill='none' stroke='%23F0B54A' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='8' cy='23' r='2.4' fill='%23F0B54A'/%3E%3Ccircle cx='24' cy='15' r='2.4' fill='%23F0B54A'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
+  <script>
+    // Hide the hero only when the entrance will actually play; motion.js reveals it.
+    // If motion.js never arrives, the safety timer shows the page anyway.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('motion');
+      setTimeout(function () { document.documentElement.classList.add('motion-done'); }, 2500);
+    }
+  </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Ibrokhim Jalolov","jobTitle":"Software Engineer","url":"https://ibrokh.im/","address":{"@type":"PostalAddress","addressLocality":"Tashkent","addressCountry":"UZ"},"sameAs":["https://github.com/ibrokhimjalolov","https://linkedin.com/in/ibrokhimjalolov","https://leetcode.com/u/IbrokhimJalolov"]}
   </script>
   <script src="assets/app.js" defer></script>
+  <script src="assets/motion.js" defer></script>
+  <script src="assets/scene.js" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="wrap">
 
-  <nav class="nav mono" aria-label="Primary">
-    <a href="#top" class="logo">ibrokh.im<span class="cursor" aria-hidden="true">_</span></a>
-    <div class="nav-links">
-      <a href="#work">./work</a>
-      <a href="#awards">./awards</a>
-      <a href="#leetcode">./leetcode</a>
-      <a href="#now">./now</a>
-      <button type="button" class="kbd-btn" data-open-palette aria-haspopup="dialog" aria-label="Open command palette">⌘K <span class="muted">search</span></button>
-    </div>
+<header class="nav wrap">
+  <a href="#top" class="logo" aria-label="ibrokh.im — back to top">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M6 25 L13 8 L26 15 L17 26 Z" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/><path d="M6 25 L17 26 L26 15" fill="none" stroke="var(--saffron)" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.6" fill="var(--saffron)"/><circle cx="26" cy="15" r="2.6" fill="var(--saffron)"/></svg>
+    <span>ibrokh.im</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#work">Work</a>
+    <a href="#awards">Awards</a>
+    <a href="#leetcode">LeetCode</a>
+    <a href="#contact">Contact</a>
+    <button type="button" class="kbd-btn" data-open-palette aria-haspopup="dialog" aria-label="Open command palette (Ctrl K)"><kbd>⌘K</kbd></button>
   </nav>
+</header>
 
-  <main id="main">
-    <header id="top" class="hero">
-      <p class="mono prompt-line"><span class="accent">guest@ibrokh.im</span>:~$ whoami</p>
-      <h1 class="mono">Ibrokhim<br>Jalolov</h1>
-      <p class="lede">Software engineer building <strong>LLM infrastructure</strong>, production ML and backend systems that serve millions of people in Uzbekistan.</p>
-      <ul class="tags mono" aria-label="Highlights">
-        <li>2M+ users</li>
-        <li>10K+ RPS</li>
-        <li>200+ k8s pods</li>
-        <li>ICPC champion · UZ 2022</li>
-        <li class="amber">● open to relocation</li>
+<main id="main">
+  <section id="top" class="hero" aria-labelledby="hero-h">
+    <div class="hero-canvas" id="hero-canvas" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <h1 id="hero-h" class="display">
+        <span class="line" data-enter="lead">Ibrokhim</span>
+        <span class="line" data-enter="lead">Jalolov</span>
+      </h1>
+      <p class="lede" data-enter="support">Software engineer in Tashkent. I build LLM infrastructure, production ML and backend systems that serve millions of people in Uzbekistan.</p>
+      <ul class="facts" data-enter="support2" aria-label="Highlights">
+        <li><strong>2M+</strong> users served</li>
+        <li><strong>10K+</strong> requests per second</li>
+        <li><strong>200+</strong> Kubernetes pods</li>
+        <li><strong>ICPC</strong> champion of Uzbekistan, 2022</li>
       </ul>
-    </header>
+      <p class="status" data-enter="support2"><span class="dot" aria-hidden="true"></span>Open to relocation</p>
+    </div>
+    <p class="hero-caption wrap" aria-hidden="true">The graph behind this text finds its own shortest path. Al-Khwarizmi, who gave us the word <em>algorithm</em>, came from Khorezm.</p>
+  </section>
 
-    <section id="shell" class="shell mono" aria-label="Interactive shell">
-      <div class="shell-bar"><span>guest@ibrokh.im — zsh</span><span>type <span class="accent">help</span> or tap a chip</span></div>
-      <div class="shell-body" id="shell-out" aria-live="polite">
-        <noscript><p class="muted">The shell needs JavaScript — everything below works without it.</p></noscript>
+  <section id="work" class="section split-head" aria-labelledby="work-h">
+    <div class="wrap grid">
+      <div class="side">
+        <h2 id="work-h">Work</h2>
+        <p class="side-note">Four teams since 2022, from client backends to AI infrastructure.</p>
       </div>
-      <form class="shell-input" id="shell-form" autocomplete="off">
-        <label for="shell-in"><span class="accent">guest@ibrokh.im</span>:~$</label>
-        <input id="shell-in" type="text" spellcheck="false" autocapitalize="off" placeholder="help" aria-label="Shell command">
-      </form>
-      <div class="chips" id="chips">
-        <button type="button" data-cmd="whoami">whoami</button>
-        <button type="button" data-cmd="ls projects">ls projects</button>
-        <button type="button" data-cmd="cat now.md">cat now.md</button>
-        <button type="button" data-cmd="leetcode">leetcode</button>
-        <button type="button" data-cmd="contact">contact</button>
-        <button type="button" data-cmd="sudo hire ibrokhim">sudo hire ibrokhim</button>
-      </div>
-    </section>
-
-    <section id="work" class="section first" aria-labelledby="work-h">
-      <h2 id="work-h" class="mono cmd">$ git log --graph --career</h2>
-      <ol class="graph mono">
-        <li class="commit">
-          <div class="rail" aria-hidden="true"><pre class="glyph accent">*</pre><span class="line"></span></div>
-          <article>
-            <p class="meta"><span class="hash">a3f9e21</span><span class="branch b-accent">HEAD -&gt; domo</span><span class="muted">Nov 2025 — now</span></p>
-            <h3>DOMO <span class="muted">— Software Engineer, AI / Backend</span></h3>
-            <p class="ctx">HomeTech &amp; utility payments · 2M+ users</p>
-            <ul>
-              <li>Built the MCP Gateway connecting LLM agents to Jira, Confluence, RAGFlow, Telegram and Teams (FastAPI, FastMCP, Entra OAuth).</li>
-              <li>Designed RAG for the support assistant: semantic chunking, hybrid search, reranking, grounded citations.</li>
-              <li>Diagnosed Gemini latency in production; added silent-dissatisfaction logging.</li>
-            </ul>
-          </article>
+      <ol class="timeline" id="timeline">
+        <li class="rail" aria-hidden="true"><span class="rail-fill" id="rail-fill"></span></li>
+        <li class="job now">
+          <span class="node" aria-hidden="true"></span>
+          <p class="when">Nov 2025 – now</p>
+          <h3>DOMO <span class="role">Software Engineer, AI / Backend</span></h3>
+          <p class="ctx">HomeTech and utility payments, 2M+ users</p>
+          <ul>
+            <li>Built the MCP Gateway connecting LLM agents to Jira, Confluence, RAGFlow, Telegram and Teams (FastAPI, FastMCP, Entra OAuth).</li>
+            <li>Designed RAG for the support assistant: semantic chunking, hybrid search, reranking, grounded citations.</li>
+            <li>Diagnosed Gemini latency in production; added silent-dissatisfaction logging.</li>
+          </ul>
         </li>
-        <li class="commit">
-          <div class="rail" aria-hidden="true"><pre class="glyph"><span class="accent">|</span> <span class="blue">*</span></pre><span class="line blue-bg"></span></div>
-          <article>
-            <p class="meta"><span class="hash">7c41b08</span><span class="branch b-blue">validation.uz</span><span class="muted">Feb 2025 — now</span></p>
-            <h3>Validation.uz <span class="muted">— Software Engineer, Backend</span></h3>
-            <p class="ctx">KYC infrastructure for external clients</p>
-            <ul>
-              <li>Owned the KYC pipeline end-to-end: liveness detection and 1:1 face matching.</li>
-              <li>Built a FaceID validation SDK from scratch (OpenCV, face-recognition models).</li>
-              <li>Shipped the client API gateway: permissions, token auth, metering, Grafana analytics.</li>
-            </ul>
-          </article>
+        <li class="job now">
+          <span class="node" aria-hidden="true"></span>
+          <p class="when">Feb 2025 – now</p>
+          <h3>Validation.uz <span class="role">Software Engineer, Backend</span></h3>
+          <p class="ctx">KYC infrastructure for external clients</p>
+          <ul>
+            <li>Owned the KYC pipeline end to end: liveness detection and 1:1 face matching.</li>
+            <li>Built a FaceID validation SDK from scratch (OpenCV, face-recognition models).</li>
+            <li>Shipped the client API gateway: permissions, token auth, metering, Grafana analytics.</li>
+          </ul>
         </li>
-        <li class="commit">
-          <div class="rail" aria-hidden="true"><pre class="glyph"><span class="accent">|</span><span class="blue">/</span>
-<span class="accent">*</span></pre><span class="line"></span></div>
-          <article>
-            <p class="meta"><span class="hash">19de5aa</span><span class="branch">imkon</span><span class="muted">Aug 2023 — Feb 2025</span></p>
-            <h3>Imkon <span class="muted">— Backend Developer</span></h3>
-            <p class="ctx">Microservices platform · 100K+ users</p>
-            <ul>
-              <li>Scaled to 10K+ RPS; ran and tuned 200+ Kubernetes pods.</li>
-              <li>Go/Redis/JWT auth layer, passport liveness checks, real-time messenger.</li>
-            </ul>
-          </article>
+        <li class="job">
+          <span class="node" aria-hidden="true"></span>
+          <p class="when">Aug 2023 – Feb 2025</p>
+          <h3>Imkon <span class="role">Backend Developer</span></h3>
+          <p class="ctx">Microservices platform, 100K+ users</p>
+          <ul>
+            <li>Scaled to 10K+ RPS; ran and tuned 200+ Kubernetes pods.</li>
+            <li>Go, Redis and JWT auth layer, passport liveness checks, real-time messenger.</li>
+          </ul>
         </li>
-        <li class="commit">
-          <div class="rail" aria-hidden="true"><pre class="glyph accent">*</pre><span class="line"></span></div>
-          <article>
-            <p class="meta"><span class="hash">0b2c7f4</span><span class="branch">uic-group</span><span class="muted">Mar 2022 — Oct 2023</span></p>
-            <h3>UIC Group <span class="muted">— Backend Developer</span></h3>
-            <p class="ctx">Client projects</p>
-            <ul>
-              <li>Django backends from landing pages to large e-commerce (PostgreSQL, Redis, Elasticsearch).</li>
-            </ul>
-          </article>
+        <li class="job">
+          <span class="node" aria-hidden="true"></span>
+          <p class="when">Mar 2022 – Oct 2023</p>
+          <h3>UIC Group <span class="role">Backend Developer</span></h3>
+          <p class="ctx">Client projects</p>
+          <ul>
+            <li>Django backends, from landing pages to large e-commerce (PostgreSQL, Redis, Elasticsearch).</li>
+          </ul>
         </li>
       </ol>
-      <p class="mono muted tag-line">e1c2022 (tag: icpc-champion-uz) · 2022</p>
-    </section>
+    </div>
+  </section>
 
-    <section id="awards" class="section" aria-labelledby="awards-h">
-      <h2 id="awards-h" class="mono cmd">$ icpc standings --user ibrokhim</h2>
-      <div class="table-scroll">
-        <table class="standings mono">
-          <thead><tr><th scope="col">#</th><th scope="col">Year</th><th scope="col">Contest</th><th scope="col">Verdict</th></tr></thead>
+  <section id="awards" class="section" aria-labelledby="awards-h">
+    <div class="wrap grid">
+      <div class="side">
+        <h2 id="awards-h">Awards</h2>
+        <p class="side-note">Competitive programming and olympiads.</p>
+      </div>
+      <div class="awards">
+        <article class="award-lead">
+          <p class="year">2022</p>
+          <h3>Champion of Uzbekistan</h3>
+          <p>ICPC Northern Eurasia Finals. The same season: ICPC Certificate of Achievement, 4th place.</p>
+        </article>
+        <table class="standings">
+          <caption class="sr-only">Other results</caption>
+          <thead><tr><th scope="col">Year</th><th scope="col">Contest</th><th scope="col">Result</th></tr></thead>
           <tbody>
-            <tr><td class="muted">01</td><td>2022</td><td>ICPC Northern Eurasia Finals<br><span class="muted small">Champion of Uzbekistan</span></td><td><span class="verdict">ACCEPTED</span></td></tr>
-            <tr><td class="muted">02</td><td>2024</td><td>Republican Olympiad in Informatics &amp; IT<br><span class="muted small">Uzbekistan</span></td><td><span class="verdict">1ST DEGREE</span></td></tr>
-            <tr><td class="muted">03</td><td>2022</td><td>ICPC — Certificate of Achievement<br><span class="muted small">4th place</span></td><td><span class="verdict amber-bg">4TH PLACE</span></td></tr>
-            <tr><td class="muted">04</td><td>2020</td><td>Rosatom Physics &amp; Math Olympiad (MEPhI)<br><span class="muted small">Mathematics</span></td><td><span class="verdict amber-bg">3RD DEGREE</span></td></tr>
+            <tr><td class="num">2024</td><td>Republican Olympiad in Informatics &amp; IT, Uzbekistan</td><td><span class="verdict">1st degree</span></td></tr>
+            <tr><td class="num">2022</td><td>ICPC Certificate of Achievement</td><td><span class="verdict alt">4th place</span></td></tr>
+            <tr><td class="num">2020</td><td>Rosatom Physics &amp; Math Olympiad (MEPhI), mathematics</td><td><span class="verdict alt">3rd degree</span></td></tr>
           </tbody>
         </table>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="leetcode" class="section mono" aria-labelledby="lc-h">
-      <div class="lc-head">
-        <h2 id="lc-h" class="cmd">$ leetcode --sync IbrokhimJalolov</h2>
-        <span class="muted small" id="lc-synced"><span class="accent">●</span> not synced yet</span>
+  <section id="leetcode" class="section" aria-labelledby="lc-h">
+    <div class="wrap grid">
+      <div class="side">
+        <h2 id="lc-h">LeetCode</h2>
+        <p class="side-note" id="lc-synced">Synced from leetcode.com every hour.</p>
       </div>
-      <div class="lc-grid">
-        <div class="card lc-main">
-          <div class="stats">
-            <div class="stat"><span class="muted small">solved</span><strong id="lc-all">—</strong></div>
-            <div class="stat"><span class="muted small">easy</span><strong id="lc-easy" class="blue">—</strong></div>
-            <div class="stat"><span class="muted small">medium</span><strong id="lc-medium" class="amber">—</strong></div>
-            <div class="stat"><span class="muted small">hard</span><strong id="lc-hard" class="pink">—</strong></div>
-          </div>
+      <div class="lc">
+        <dl class="stats">
+          <div class="stat"><dt>Solved</dt><dd id="lc-all">—</dd></div>
+          <div class="stat easy"><dt>Easy</dt><dd id="lc-easy">—</dd></div>
+          <div class="stat medium"><dt>Medium</dt><dd id="lc-medium">—</dd></div>
+          <div class="stat hard"><dt>Hard</dt><dd id="lc-hard">—</dd></div>
+        </dl>
+        <div class="heat-wrap">
           <div class="heat" id="lc-heat" role="img" aria-label="LeetCode submissions over the last 52 weeks"></div>
-          <div class="lc-foot muted small"><span id="lc-streak">streak — · active — days</span><span id="lc-rating">contest rating —</span></div>
+          <div class="heat-legend" aria-hidden="true"><span>Less</span><i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>More</span></div>
         </div>
-        <div class="card lc-recent">
-          <p class="muted small">recent AC</p>
-          <ul id="lc-recent"><li class="muted">waiting for first sync…</li></ul>
-          <a href="https://leetcode.com/u/IbrokhimJalolov" class="small">leetcode.com/u/IbrokhimJalolov ↗</a>
+        <p class="lc-foot"><span id="lc-streak">Streak —</span><span id="lc-rating">Contest rating —</span></p>
+        <div class="lc-recent">
+          <h3>Recently accepted</h3>
+          <ul id="lc-recent"><li class="empty">No data yet. The hourly sync fills this in.</li></ul>
+          <a href="https://leetcode.com/u/IbrokhimJalolov" class="ext">leetcode.com/u/IbrokhimJalolov</a>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="stack" class="section mono split" aria-label="Stack and open source">
-      <div>
-        <h2 class="cmd">$ cat stack.toml</h2>
-<pre class="card code">[ml]
-rag, mcp, llm_apis, claude_agent_sdk, opencv
-
-[infra]
-kubernetes, docker, postgresql, mongodb,
-redis, rabbitmq, elasticsearch, grafana
-
-[lang]
-python, go, sql</pre>
+  <section id="stack" class="section" aria-labelledby="stack-h">
+    <div class="wrap grid">
+      <div class="side">
+        <h2 id="stack-h">Stack</h2>
+        <p class="side-note">What I reach for, and what I give back.</p>
       </div>
-      <div>
-        <h2 class="cmd">$ tree ~/oss</h2>
-<pre class="card code">~/oss/uzbek-nlp
-├── UzbekTagger
-├── UzMorphAnalyser
-└── Tilmoch</pre>
+      <div class="stack">
+        <dl class="stack-list">
+          <div><dt>ML</dt><dd>RAG, MCP, LLM APIs, Claude Agent SDK, OpenCV</dd></div>
+          <div><dt>Infra</dt><dd>Kubernetes, Docker, PostgreSQL, MongoDB, Redis, RabbitMQ, Elasticsearch, Grafana</dd></div>
+          <div><dt>Languages</dt><dd>Python, Go, SQL</dd></div>
+          <div><dt>Open source</dt><dd>Uzbek NLP: UzbekTagger, UzMorphAnalyser, Tilmoch</dd></div>
+        </dl>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <footer id="now" class="section now">
-    <p class="mono cmd">$ cat ~/now.md</p>
-    <h2 class="mono big">Currently building<br>a unicorn company<br>with <span class="accent">DOMO</span>.</h2>
-    <p class="links mono">
-      <a href="mailto:ibrohimbekjalolov2110@gmail.com">ibrohimbekjalolov2110@gmail.com</a>
-      <a href="https://github.com/ibrokhimjalolov">github/ibrokhimjalolov</a>
-      <a href="https://linkedin.com/in/ibrokhimjalolov">linkedin/ibrokhimjalolov</a>
-      <a href="https://leetcode.com/u/IbrokhimJalolov">leetcode/IbrokhimJalolov</a>
-    </p>
-    <p class="mono muted small fine">© 2026 · ibrokh.im · Tashkent · press <kbd>⌘K</kbd> or try <span class="light">sudo hire ibrokhim</span></p>
-  </footer>
-</div>
+  <section id="shell" class="section" aria-labelledby="shell-h">
+    <div class="wrap grid">
+      <div class="side">
+        <h2 id="shell-h">Shell</h2>
+        <p class="side-note">A small zsh for the curious. Type <code>help</code> or tap a command.</p>
+      </div>
+      <div class="shell">
+        <div class="shell-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>guest@ibrokh.im</span></div>
+        <div class="shell-body" id="shell-out" aria-live="polite">
+          <noscript><p class="muted">The shell needs JavaScript. Everything else on this page works without it.</p></noscript>
+        </div>
+        <form class="shell-input" id="shell-form" autocomplete="off">
+          <label for="shell-in"><span class="pr">guest@ibrokh.im</span>:~$</label>
+          <input id="shell-in" type="text" spellcheck="false" autocapitalize="off" placeholder="help" aria-label="Shell command">
+        </form>
+        <div class="chips" id="chips">
+          <button type="button" data-cmd="whoami">whoami</button>
+          <button type="button" data-cmd="ls projects">ls projects</button>
+          <button type="button" data-cmd="cat now.md">cat now.md</button>
+          <button type="button" data-cmd="leetcode">leetcode</button>
+          <button type="button" data-cmd="contact">contact</button>
+          <button type="button" data-cmd="sudo hire ibrokhim">sudo hire ibrokhim</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="footer">
+  <div class="wrap">
+    <h2 class="now-line" id="now">Currently building a unicorn company with DOMO.</h2>
+    <ul class="links">
+      <li><a href="mailto:ibrohimbekjalolov2110@gmail.com">ibrohimbekjalolov2110@gmail.com</a></li>
+      <li><a href="https://github.com/ibrokhimjalolov">GitHub</a></li>
+      <li><a href="https://linkedin.com/in/ibrokhimjalolov">LinkedIn</a></li>
+      <li><a href="https://leetcode.com/u/IbrokhimJalolov">LeetCode</a></li>
+    </ul>
+    <p class="fine">© 2026 Ibrokhim Jalolov, Tashkent. Press <kbd>⌘K</kbd> to jump anywhere.</p>
+  </div>
+</footer>
 
 <div class="palette-backdrop" id="palette" hidden>
-  <div class="palette mono" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="palette" role="dialog" aria-modal="true" aria-label="Command palette">
     <div class="palette-top">
-      <label for="pal-in" class="accent">›</label>
-      <input id="pal-in" type="text" autocomplete="off" spellcheck="false" placeholder="jump to section or run a command…" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list">
-      <button type="button" class="esc" data-close-palette>esc</button>
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13 L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input id="pal-in" type="text" autocomplete="off" spellcheck="false" placeholder="Jump to a section or run a command" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" aria-label="Search">
+      <button type="button" class="esc" data-close-palette>Esc</button>
     </div>
-    <ul id="pal-list" role="listbox"></ul>
+    <ul id="pal-list" role="listbox" aria-label="Results"></ul>
   </div>
 </div>
 </body>

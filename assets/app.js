@@ -77,7 +77,7 @@
   function print(cmd, lines) {
     const entry = el('div', 'entry');
     const p = el('div');
-    p.append(el('span', 'accent', 'guest@ibrokh.im'), document.createTextNode(`:~$ ${cmd}`));
+    p.append(el('span', 'pr', 'guest@ibrokh.im'), document.createTextNode(`:~$ ${cmd}`));
     entry.append(p);
     for (const [t, cls] of lines) entry.append(el('div', `out ${cls || 'light'}`, t));
     out.append(entry);
@@ -126,16 +126,17 @@
   let shown = [];
 
   const ITEMS = [
-    { label: 'Work — git log', hint: '#work', href: '#work' },
-    { label: 'Awards — ICPC standings', hint: '#awards', href: '#awards' },
-    { label: 'LeetCode activity', hint: '#leetcode', href: '#leetcode' },
-    { label: 'Stack & open source', hint: '#stack', href: '#stack' },
-    { label: 'Now — what I’m building', hint: '#now', href: '#now' },
+    { label: 'Work', hint: 'section', href: '#work' },
+    { label: 'Awards and ICPC', hint: 'section', href: '#awards' },
+    { label: 'LeetCode activity', hint: 'section', href: '#leetcode' },
+    { label: 'Stack and open source', hint: 'section', href: '#stack' },
+    { label: 'Shell', hint: 'section', href: '#shell' },
+    { label: 'Contact', hint: 'section', href: '#contact' },
     { label: 'Run: whoami', hint: 'shell', href: '#shell', cmd: 'whoami' },
     { label: 'Run: sudo hire ibrokhim', hint: 'shell', href: '#shell', cmd: 'sudo hire ibrokhim' },
-    { label: 'Email Ibrokhim', hint: 'mailto', href: `mailto:${EMAIL}` },
-    { label: 'GitHub', hint: '↗', href: 'https://github.com/ibrokhimjalolov' },
-    { label: 'LinkedIn', hint: '↗', href: 'https://linkedin.com/in/ibrokhimjalolov' },
+    { label: 'Email Ibrokhim', hint: 'email', href: `mailto:${EMAIL}` },
+    { label: 'GitHub', hint: 'github.com', href: 'https://github.com/ibrokhimjalolov' },
+    { label: 'LinkedIn', hint: 'linkedin.com', href: 'https://linkedin.com/in/ibrokhimjalolov' },
   ];
 
   function renderPalette() {
@@ -144,7 +145,7 @@
     selected = Math.min(selected, Math.max(shown.length - 1, 0));
     list.replaceChildren();
     if (!shown.length) {
-      list.append(el('li', 'empty', 'no matches — try “work” or “hire”'));
+      list.append(el('li', 'empty', 'Nothing matches. Try “work” or “hire”.'));
       palIn.removeAttribute('aria-activedescendant');
       return;
     }
@@ -262,20 +263,20 @@
     $('#lc-medium').textContent = d.solved.medium;
     $('#lc-hard').textContent = d.solved.hard;
     const synced = $('#lc-synced');
-    synced.replaceChildren(el('span', 'accent', '● '), document.createTextNode(`synced ${ago(d.synced_at)} · hourly`));
-    $('#lc-streak').textContent = `streak ${d.streak ?? '—'} days · active ${d.active_days ?? '—'} days`;
-    $('#lc-rating').textContent = `contest rating ${d.contest_rating != null ? Math.round(d.contest_rating) : '—'}`;
+    synced.textContent = `Synced from leetcode.com ${ago(d.synced_at)}. Updates every hour.`;
+    $('#lc-streak').textContent = `Streak ${d.streak ?? '—'} days, ${d.active_days ?? '—'} active days`;
+    $('#lc-rating').textContent = `Contest rating ${d.contest_rating != null ? Math.round(d.contest_rating) : '—'}`;
     renderHeat(d.calendar);
     const ul = $('#lc-recent');
     ul.replaceChildren();
     const recent = (d.recent || []).slice(0, 6);
-    if (!recent.length) ul.append(el('li', 'muted', 'no recent accepted submissions'));
+    if (!recent.length) ul.append(el('li', 'empty', 'No accepted submissions recently.'));
     for (const r of recent) {
       const li = el('li');
       const a = el('a');
       a.href = `https://leetcode.com/problems/${encodeURIComponent(r.slug)}/`;
-      a.append(el('span', 'accent', '✓ '), document.createTextNode(r.title));
-      li.append(a, el('span', 'muted', ago(new Date(r.timestamp * 1000).toISOString())));
+      a.textContent = r.title;
+      li.append(a, el('span', 'ago', ago(new Date(r.timestamp * 1000).toISOString())));
       ul.append(li);
     }
   }
