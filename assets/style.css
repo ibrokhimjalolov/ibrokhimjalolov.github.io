@@ -108,9 +108,15 @@ html { scrollbar-color: var(--lapis-3) var(--lapis); }
 .about-text { display: flex; flex-direction: column; gap: 18px; max-width: 62ch; }
 .about-text p { margin: 0; font-size: var(--step-1); line-height: 1.5; color: var(--ivory-2); }
 .about-text p:first-child { color: var(--ivory); }
-.path { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-2); }
-.path li { display: grid; grid-template-columns: 5rem 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--ivory-2); }
-.path .yr { color: var(--saffron); font-weight: 600; font-variant-numeric: tabular-nums; }
+.areas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-2); }
+.areas li { padding: 20px 24px 4px 0; }
+.areas li + li { padding-left: 24px; border-left: 1px solid var(--line); }
+.areas h3 { margin: 0 0 8px; font-size: var(--step-1); font-weight: 700; letter-spacing: -0.01em; color: var(--saffron); }
+.areas p { margin: 0; color: var(--ivory-2); font-size: 0.97rem; }
+@media (max-width: 860px) {
+  .areas { grid-template-columns: 1fr; }
+  .areas li, .areas li + li { padding: 18px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+}
 
 /* ---------- work timeline ---------- */
 .timeline { list-style: none; margin: 0; padding: 0 0 0 36px; position: relative; display: flex; flex-direction: column; gap: 56px; }
