@@ -88,7 +88,7 @@ html { scrollbar-color: var(--lapis-3) var(--lapis); }
 .facts { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 10px 36px; color: var(--muted); font-size: 0.98rem; }
 .facts strong { color: var(--ivory); font-weight: 700; margin-right: 4px; font-variant-numeric: tabular-nums; }
 .status { margin: 0; display: inline-flex; align-items: center; gap: 10px; color: var(--saffron); font-weight: 600; font-size: 0.98rem; }
-.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 4px; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 36px; }
 .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 22px; border-radius: 999px; background: var(--saffron); color: var(--lapis); font-weight: 700; text-decoration: none; transition: background-color 0.2s, transform 0.12s var(--ease-out); }
 .btn:hover { background: #F6C875; color: var(--lapis); }
 .btn:active { transform: scale(0.97); }
