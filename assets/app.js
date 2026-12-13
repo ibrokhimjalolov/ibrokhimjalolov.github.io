@@ -132,7 +132,7 @@
 
   const ITEMS = [
     { label: 'About', hint: 'section', href: '#about' },
-    { label: 'Work', hint: 'section', href: '#work' },
+    { label: 'Career', hint: 'section', href: '#career' },
     { label: 'Awards and ICPC', hint: 'section', href: '#awards' },
     { label: 'LeetCode activity', hint: 'section', href: '#leetcode' },
     { label: 'Stack and open source', hint: 'section', href: '#stack' },
@@ -153,7 +153,7 @@
     selected = Math.min(selected, Math.max(shown.length - 1, 0));
     list.replaceChildren();
     if (!shown.length) {
-      list.append(el('li', 'empty', 'Nothing matches. Try “work” or “hire”.'));
+      list.append(el('li', 'empty', 'Nothing matches. Try “career” or “hire”.'));
       palIn.removeAttribute('aria-activedescendant');
       return;
     }
