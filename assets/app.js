@@ -2,6 +2,7 @@
   'use strict';
 
   const EMAIL = 'ibrohimbekjalolov2110@gmail.com';
+  const RESUME = 'Ibrokhim_Jalolov_Resume.pdf';
   let lc = null; // filled from /data/leetcode.json
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -48,7 +49,10 @@
       ['telegram @ibrohimjalolov'],
       ['linkedin ibrokhimjalolov'],
     ],
-    resume: () => [['resume.pdf — link coming soon', 'muted']],
+    resume: () => {
+      setTimeout(() => { window.location.href = RESUME; }, 600);
+      return [['opening Ibrokhim_Jalolov_Resume.pdf…', 'accent']];
+    },
     'sudo hire ibrokhim': () => {
       setTimeout(() => { window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Let’s work together')}`; }, 900);
       return [
@@ -136,6 +140,7 @@
     { label: 'Contact', hint: 'section', href: '#contact' },
     { label: 'Run: whoami', hint: 'shell', href: '#shell', cmd: 'whoami' },
     { label: 'Run: sudo hire ibrokhim', hint: 'shell', href: '#shell', cmd: 'sudo hire ibrokhim' },
+    { label: 'Download resume', hint: 'PDF', href: RESUME },
     { label: 'Email Ibrokhim', hint: 'email', href: `mailto:${EMAIL}` },
     { label: 'GitHub', hint: 'github.com', href: 'https://github.com/ibrokhimjalolov' },
     { label: 'Telegram', hint: 't.me', href: 'https://t.me/ibrohimjalolov' },

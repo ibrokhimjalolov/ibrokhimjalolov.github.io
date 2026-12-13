@@ -33,7 +33,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir -p _site
-          cp -r index.html robots.txt assets data _site/
+          cp -r index.html robots.txt Ibrokhim_Jalolov_Resume.pdf assets data _site/
           touch _site/.nojekyll
 
       - uses: actions/configure-pages@v5
