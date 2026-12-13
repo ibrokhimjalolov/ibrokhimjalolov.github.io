@@ -281,7 +281,7 @@
   }
 
   renderHeat({});
-  fetch('/data/leetcode.json', { cache: 'no-cache' })
+  fetch('data/leetcode.json', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : null))
     .then(renderLeetCode)
     .catch(() => {});
