@@ -50,7 +50,7 @@ started by hand from the **Actions** tab (`workflow_dispatch`).
 
 `.github/workflows/deploy-pages.yml` deploys on every push to `main` and after each
 LeetCode sync. One-time setup: **Settings → Pages → Source: GitHub Actions**.
-Live at `https://ibrokhimjalolov.github.io/ibrokh.im/`.
+Live at `https://ibrokhimjalolov.github.io/`.
 
 ### Cloudflare Pages (later, with the custom domain)
 
