@@ -1,0 +1,200 @@
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: var(--bleed);
+  border-radius: 8px;
+  color: var(--muted);
+  transition:
+    color 150ms ease,
+    scale 150ms var(--ease-out);
+}
+
+/* A key cap: raised at rest, pushed in when pressed. */
+.trigger kbd {
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 20px;
+  padding-inline: 6px;
+  border-radius: 5px;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 2px 0 0 var(--line);
+  transition:
+    translate 120ms var(--ease-out),
+    box-shadow 120ms var(--ease-out);
+}
+
+.trigger:active {
+  color: var(--ink);
+}
+
+.trigger:active kbd {
+  translate: 0 2px;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 0 0 0 var(--line);
+}
+
+.dialog {
+  width: min(520px, 100vw - 2 * 16px);
+  max-height: min(440px, 76dvh);
+  margin: 16dvh auto auto;
+  border: 0;
+  border-radius: 14px;
+  background: light-dark(#fff, oklch(0.22 0.005 250));
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 16px 48px -12px oklch(0 0 0 / 0.22);
+  overflow: hidden;
+  opacity: 0;
+  scale: 0.97;
+  transform-origin: 50% 0;
+  transition:
+    opacity 120ms ease,
+    scale 120ms ease,
+    overlay 120ms allow-discrete,
+    display 120ms allow-discrete;
+}
+
+.dialog[open] {
+  opacity: 1;
+  scale: 1;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-out);
+}
+
+@starting-style {
+  .dialog[open] {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+
+.dialog::backdrop {
+  opacity: 0;
+  transition:
+    opacity 150ms ease,
+    overlay 150ms allow-discrete,
+    display 150ms allow-discrete;
+  background: light-dark(oklch(0.98 0.002 250 / 0.7), oklch(0.12 0.004 250 / 0.7));
+}
+
+.dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+}
+
+.top {
+  display: flex;
+  flex: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.top input {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  padding-left: 18px;
+}
+
+/* The caret and the dialog itself show where the focus is. */
+.top input:focus-visible {
+  outline: none;
+}
+
+.top input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.top button {
+  padding-inline: 18px;
+  color: var(--muted);
+}
+
+.top button:focus-visible {
+  outline-offset: -6px;
+}
+
+.list {
+  --row: 40px;
+  position: relative;
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.pill {
+  position: absolute;
+  inset: 6px 6px auto;
+  height: var(--row);
+  border-radius: 8px;
+  background: var(--fill);
+  translate: 0 calc(var(--selected) * var(--row));
+  transition: translate 140ms var(--ease-out);
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: var(--row);
+  padding-inline: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: scale 150ms var(--ease-out);
+}
+
+.item:active {
+  scale: 0.985;
+}
+
+/* The chosen row leans in. */
+.item > span:first-child {
+  transition: translate 180ms var(--ease-out);
+}
+
+.item[aria-selected="true"] > span:first-child {
+  translate: 3px;
+}
+
+.hint,
+.empty {
+  color: var(--muted);
+}
+
+.empty {
+  padding: 8px 18px 22px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trigger:hover {
+    color: var(--ink);
+  }
+}
+
+@media (pointer: coarse), (max-width: 640px) {
+  .trigger kbd {
+    display: none;
+  }
+
+  .list {
+    --row: 46px;
+  }
+}

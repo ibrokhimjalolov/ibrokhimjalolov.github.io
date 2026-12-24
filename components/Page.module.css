@@ -1,0 +1,41 @@
+.page {
+  width: min(640px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+  padding-block: 112px 128px;
+}
+
+.skip {
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  transform: translateY(-200%);
+  padding: 8px 12px;
+  background: var(--paper);
+}
+
+.skip:focus-visible {
+  transform: none;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.header p {
+  color: var(--muted);
+}
+
+.controls {
+  display: flex;
+  flex: none;
+  margin: -9px -12px 0 0;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-block: 56px 80px;
+  }
+}

@@ -1,0 +1,159 @@
+.lead {
+  color: var(--muted);
+}
+
+.lead a {
+  color: var(--ink);
+}
+
+.levels {
+  margin-top: 20px;
+}
+
+.bar {
+  display: flex;
+  gap: 3px;
+}
+
+/* The bar draws itself as it scrolls in. The negative inset keeps room for the thicker hover state. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bar {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0px cover 32%;
+    }
+  }
+}
+
+@keyframes draw {
+  from {
+    clip-path: inset(-14px 100% -14px 0);
+  }
+
+  to {
+    clip-path: inset(-14px 0 -14px 0);
+  }
+}
+
+.bar i {
+  position: relative;
+  height: 6px;
+  border-radius: 2px;
+  transition:
+    scale 220ms var(--ease-out),
+    opacity 200ms ease;
+}
+
+.bar i::before {
+  content: "";
+  position: absolute;
+  inset: -12px -2px;
+}
+
+.bar i,
+.legend dt::before {
+  background: var(--ink);
+}
+
+[data-level="easy"]:is(i),
+[data-level="easy"] dt::before {
+  opacity: 0.22;
+}
+
+[data-level="medium"]:is(i),
+[data-level="medium"] dt::before {
+  opacity: 0.5;
+}
+
+.bar i[data-on] {
+  scale: 1 1.7;
+}
+
+.levels[data-active] i:not([data-on]) {
+  opacity: 0.12;
+}
+
+.levels[data-active] .legend > :not([data-on]) {
+  opacity: 0.45;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin-top: 6px;
+  margin-left: -12px;
+  color: var(--muted);
+}
+
+.legend div {
+  display: flex;
+  gap: 8px;
+  padding: 6px 12px;
+  cursor: default;
+  transition: opacity 200ms ease;
+}
+
+.legend dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: capitalize;
+}
+
+.legend dt::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+}
+
+.legend dd,
+.recent time {
+  font-variant-numeric: tabular-nums;
+}
+
+.recent {
+  margin: 20px calc(-1 * var(--bleed)) 0;
+}
+
+.recent a {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 9px var(--bleed);
+  border-radius: 8px;
+  transition: scale 200ms var(--ease-out);
+}
+
+.recent a:active {
+  scale: 0.985;
+}
+
+.recent a:focus-visible {
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+
+.recent span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent time {
+  flex: none;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .legend {
+    margin-left: -7px;
+  }
+
+  .legend div {
+    padding-inline: 7px;
+  }
+}

@@ -1,13 +1,29 @@
 {
-  "name": "ibrokh.im",
+  "name": "ibrokhim-portfolio",
+  "version": "0.1.0",
   "private": true,
-  "description": "Build step only for the two vendored bundles; the site itself is static.",
   "scripts": {
-    "build": "esbuild src/scene.js --bundle --minify --format=esm --target=es2020 --outfile=assets/scene.js && esbuild src/motion.js --bundle --minify --format=iife --target=es2020 --outfile=assets/motion.js"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@mdx-js/loader": "^3.1.1",
+    "@mdx-js/react": "^3.1.1",
+    "@next/mdx": "^16.5.3",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "shiki": "^4.8.2"
   },
   "devDependencies": {
-    "esbuild": "^0.25.0",
-    "gsap": "3.15.1",
-    "three": "0.187.0"
+    "@types/mdx": "^2.0.14",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "typescript": "^5"
   }
 }

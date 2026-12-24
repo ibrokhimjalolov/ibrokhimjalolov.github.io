@@ -1,0 +1,251 @@
+:root {
+  color-scheme: light dark;
+
+  --paper: light-dark(oklch(0.992 0.001 250), oklch(0.178 0.004 250));
+  --ink: light-dark(oklch(0.22 0.008 250), oklch(0.95 0.003 250));
+  --muted: light-dark(oklch(0.52 0.01 250), oklch(0.69 0.008 250));
+  --line: light-dark(oklch(0.22 0.01 250 / 0.12), oklch(1 0 0 / 0.13));
+  --underline: light-dark(oklch(0.22 0.01 250 / 0.28), oklch(1 0 0 / 0.3));
+  --fill: light-dark(oklch(0.22 0.01 250 / 0.045), oklch(1 0 0 / 0.06));
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --gutter: 24px;
+  /* How far a hovered row's fill reaches past the text. */
+  --bleed: 12px;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Theme change: the new page is revealed by a growing circle (lib/theme.ts), over a still old page. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+[data-switching] *:not(#theme-toggle *),
+[data-switching] *::before,
+[data-switching] *::after {
+  transition: none !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--paper);
+  scroll-behavior: smooth;
+  scroll-padding-top: 32px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  color: var(--ink);
+  font: 400 1rem / 1.625 var(--font-sans), system-ui, sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font: inherit;
+  font-weight: 500;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Two lines on top of each other: a pale one that stays, an ink one that is drawn over it. */
+.link {
+  position: relative;
+  background:
+    linear-gradient(currentColor, currentColor) 100% 100% / 0 1px no-repeat,
+    linear-gradient(var(--underline), var(--underline)) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 1px;
+  transition:
+    background-size 350ms var(--ease-out),
+    opacity 120ms ease;
+}
+
+.link:active {
+  opacity: 0.6;
+}
+
+/* Leaves the site: an arrow slides out of the word. */
+.out::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: calc(100% + 2px);
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8l6-6M3.5 2H8v4.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  translate: -5px 5px;
+  opacity: 0;
+  transition:
+    translate 250ms var(--ease-out),
+    opacity 150ms ease;
+}
+
+/* Two texts in one place. Hovering the nearest [data-swap] rolls the second one in. */
+.swap {
+  display: inline-grid;
+}
+
+.swap > * {
+  grid-area: 1 / 1;
+  transition:
+    translate 260ms var(--ease-out),
+    opacity 180ms ease,
+    filter 180ms ease;
+}
+
+.swap > :last-child {
+  translate: 0 8px;
+  opacity: 0;
+  filter: blur(3px);
+}
+
+[data-swap][data-on] .swap > :first-child {
+  translate: 0 -8px;
+  opacity: 0;
+  filter: blur(3px);
+}
+
+[data-swap][data-on] .swap > :last-child {
+  translate: none;
+  opacity: 1;
+  filter: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .quiet:hover {
+    opacity: 0.65;
+  }
+
+  .link:hover {
+    background-size:
+      100% 1px,
+      100% 1px;
+    background-position:
+      0 100%,
+      0 100%;
+  }
+
+  .out:hover::after {
+    translate: none;
+    opacity: 1;
+  }
+
+  [data-swap]:hover .swap > :first-child {
+    translate: 0 -8px;
+    opacity: 0;
+    filter: blur(3px);
+  }
+
+  [data-swap]:hover .swap > :last-child {
+    translate: none;
+    opacity: 1;
+    filter: none;
+  }
+}
+
+/* A link that already looks like one by its place, such as the header. */
+.quiet {
+  transition: opacity 150ms ease;
+}
+
+.quiet:active {
+  opacity: 0.6;
+}
+
+/* A post title on its way between the list and its page. */
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  animation-duration: 220ms;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after,
+  ::details-content,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+}

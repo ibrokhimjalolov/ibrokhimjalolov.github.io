@@ -24,12 +24,12 @@ jobs:
 
       - name: Commit snapshot if changed
         run: |
-          if git diff --quiet -- data/leetcode.json; then
+          if git diff --quiet -- public/data/leetcode.json; then
             echo "Nothing to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/leetcode.json
+          git add public/data/leetcode.json
           git commit -m "chore(data): sync LeetCode stats"
           git push

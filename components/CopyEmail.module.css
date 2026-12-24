@@ -1,0 +1,47 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+}
+
+.row a {
+  overflow-wrap: anywhere;
+}
+
+.row button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 12px;
+  color: var(--muted);
+  transition:
+    color 150ms ease,
+    scale 150ms var(--ease-out);
+}
+
+.row button:active {
+  scale: 0.96;
+}
+
+.row button[data-status="copied"] {
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row button:hover {
+    color: var(--ink);
+  }
+}
+
+/* Not enough room next to the address: the icon and its check mark say it alone. */
+@media (max-width: 640px) {
+  .label {
+    display: none;
+  }
+
+  .row button {
+    padding-inline: 14px;
+  }
+}

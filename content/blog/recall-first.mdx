@@ -1,0 +1,35 @@
+export const meta = {
+  title: "Recall first, then rerank",
+  description: "Why retrieval works better as two steps with different goals.",
+  date: "2026-12-10",
+  sample: true,
+};
+
+A retrieval system for a language model has two jobs that pull in opposite directions. It must not miss the passage with the answer, and it must not bury that passage under ten others. One ranking rarely does both.
+
+## Two steps, two goals
+
+The first step is judged by recall: is the right passage anywhere in the first fifty? The second is judged by precision: is it in the first five?
+
+Splitting them lets each step be good at one thing. The first has to be cheap, because it looks at everything. The second may be slow, because it looks at fifty passages.
+
+## Merging lists without scores
+
+Keyword search finds exact names and error codes. Vector search finds paraphrases. Their scores live on different scales, so adding them up makes no sense. Their positions can be combined.
+
+```python
+def fuse(rankings: list[list[str]], k: int = 60) -> list[str]:
+    scores: dict[str, float] = {}
+    for ranking in rankings:
+        for place, doc in enumerate(ranking, start=1):
+            scores[doc] = scores.get(doc, 0) + 1 / (k + place)
+    return sorted(scores, key=scores.get, reverse=True)
+```
+
+This is reciprocal rank fusion. A passage that both searches place fairly high beats one that a single search places first.
+
+## Measure the steps apart
+
+When an answer is wrong, look at the first step before touching the prompt. If the passage was never among the fifty, no reranker and no wording can bring it back. If it was there and did not reach the model, the reranker is the part to fix.
+
+Two numbers, one per step, will usually tell you where to look.

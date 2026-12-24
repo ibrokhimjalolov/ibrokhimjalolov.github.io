@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch public LeetCode stats for one user and write data/leetcode.json.
+"""Fetch public LeetCode stats for one user and write public/data/leetcode.json.
 
 Uses LeetCode's public (unofficial) GraphQL endpoint. Standard library only.
 If the fetch fails or returns nothing usable, the existing JSON is left
@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 USERNAME = os.environ.get("LEETCODE_USERNAME", "IbrokhimJalolov")
-OUT = Path(__file__).resolve().parent.parent / "data" / "leetcode.json"
+OUT = Path(__file__).resolve().parent.parent / "public" / "data" / "leetcode.json"
 ENDPOINT = "https://leetcode.com/graphql"
 
 QUERY = """
@@ -117,7 +117,7 @@ def main() -> int:
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n")
-    print(f"Wrote {OUT.relative_to(OUT.parent.parent)}: {snapshot['solved']}")
+    print(f"Wrote {OUT.relative_to(OUT.parent.parent.parent)}: {snapshot['solved']}")
     return 0
 
 

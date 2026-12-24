@@ -1,0 +1,131 @@
+.shell {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font: 0.875rem / 1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow: hidden;
+  transition: border-color 200ms ease;
+}
+
+.shell:focus-within {
+  border-color: var(--underline);
+}
+
+.output {
+  height: 172px;
+  padding: 16px 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--underline) transparent;
+  cursor: text;
+  overflow-wrap: anywhere;
+}
+
+.entry + .entry {
+  margin-top: 12px;
+}
+
+.entry p {
+  white-space: pre-wrap;
+}
+
+.entry:not(:first-child) p[data-tone] {
+  animation: print 260ms var(--ease-out) both;
+}
+
+@keyframes print {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.prompt,
+.form label,
+.entry [data-tone="muted"] {
+  color: var(--muted);
+}
+
+.form {
+  display: flex;
+  align-items: center;
+  gap: 1ch;
+  padding-inline: 18px;
+  border-top: 1px solid var(--line);
+  transition: background-color 150ms ease;
+}
+
+.form:focus-within {
+  background: var(--fill);
+}
+
+.form:focus-within label {
+  color: var(--ink);
+}
+
+.form label {
+  flex: none;
+  transition: color 200ms ease;
+}
+
+.form input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  caret-shape: block;
+}
+
+.form input:focus-visible {
+  outline: none;
+}
+
+.form input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 4px 9px;
+  border-top: 1px solid var(--line);
+}
+
+.chips button {
+  min-height: 40px;
+  padding-inline: 9px;
+  border-radius: 8px;
+  color: var(--muted);
+  transition:
+    color 150ms ease,
+    scale 150ms var(--ease-out);
+}
+
+.chips button:active {
+  color: var(--ink);
+  scale: 0.96;
+}
+
+.chips button:focus-visible,
+.output:focus-visible {
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chips button:hover {
+    color: var(--ink);
+  }
+}
+
+@media (pointer: coarse), (max-width: 640px) {
+  .chips button {
+    min-height: 44px;
+  }
+
+  /* iOS zooms the page when a focused field is under 16px. */
+  .form input {
+    font-size: 1rem;
+  }
+}

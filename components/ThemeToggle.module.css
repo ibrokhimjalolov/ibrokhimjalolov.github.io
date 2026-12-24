@@ -1,0 +1,73 @@
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  color: var(--muted);
+  transition:
+    color 150ms ease,
+    scale 150ms var(--ease-out);
+}
+
+.toggle svg {
+  width: 20px;
+  height: 20px;
+  transition: rotate 400ms var(--ease-out);
+}
+
+/* One drawing, two states: the disc swells and is bitten into a moon while the rays fold away. */
+.disc,
+.bite,
+.rays {
+  transform-origin: 12px 12px;
+  transition:
+    transform 500ms var(--ease-out),
+    opacity 250ms ease;
+}
+
+.disc {
+  fill: currentColor;
+  transform: scale(0.56);
+}
+
+.bite {
+  transform: translate(10px, -10px);
+}
+
+.rays {
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+:global([data-theme="dark"]) .disc {
+  transform: scale(1);
+}
+
+:global([data-theme="dark"]) .bite {
+  transform: none;
+}
+
+:global([data-theme="dark"]) .rays {
+  transform: rotate(-60deg) scale(0.4);
+  opacity: 0;
+}
+
+.toggle:active {
+  scale: 0.92;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toggle:hover {
+    color: var(--ink);
+  }
+
+  .toggle:hover svg {
+    rotate: 30deg;
+  }
+
+  :global([data-theme="dark"]) .toggle:hover svg {
+    rotate: -14deg;
+  }
+}

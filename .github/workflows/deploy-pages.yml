@@ -30,17 +30,20 @@ jobs:
         with:
           ref: main
 
-      - name: Collect site files
-        run: |
-          mkdir -p _site
-          cp -r index.html robots.txt Ibrokhim_Jalolov_Resume.pdf assets data _site/
-          touch _site/.nojekyll
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
 
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: _site
+          path: out
 
       - name: Deploy
         id: deployment

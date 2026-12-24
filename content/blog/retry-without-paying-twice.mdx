@@ -1,0 +1,51 @@
+export const meta = {
+  title: "Retry without paying twice",
+  description: "What an idempotency key has to promise, and where it usually breaks.",
+  date: "2026-12-24",
+  sample: true,
+};
+
+A client sends a payment, the network drops, and the client does not know what happened. The only safe thing it can do is send the same request again. The server’s job is to make that second request harmless.
+
+The standard answer is an idempotency key: the client generates an ID once per intent and repeats it on every retry. The idea takes one sentence. The details take longer.
+
+## Checking first is a race
+
+The obvious version looks the key up, and does the work if it finds nothing.
+
+```python
+async def pay(key: str, order: Order) -> Receipt:
+    if saved := await receipts.get(key):
+        return saved
+
+    receipt = await gateway.charge(order)
+    await receipts.save(key, receipt)
+    return receipt
+```
+
+Two retries that arrive together both find nothing, and both charge. The window is as long as the call to the gateway, which is exactly when clients time out and retry.
+
+## Claim, then work
+
+Let the database decide who goes first. A unique key and a single insert are enough: one request wins the row, and every other request can see that somebody is already working.
+
+```sql
+INSERT INTO payments (key, request_hash, status)
+VALUES ($1, $2, 'pending')
+ON CONFLICT (key) DO NOTHING
+RETURNING key;
+```
+
+If a row comes back, this request owns the payment. If nothing comes back, read the existing row and answer from it:
+
+- **Finished:** return the stored receipt, byte for byte.
+- **Pending:** return `409` and let the client try again shortly.
+- **Different request hash:** return `422`. The same key was reused for another order, which is a bug in the client.
+
+## The gap that remains
+
+The process can still die after the gateway has charged and before the row says so. No amount of locking closes that gap, because the two systems do not share a transaction.
+
+> A pending row is not a failure. It is a question that has to be asked again.
+
+So pass the same key on to the gateway, and run a job that picks up old pending rows and asks the gateway what happened. The key makes a retry safe. The job makes sure that somebody retries.

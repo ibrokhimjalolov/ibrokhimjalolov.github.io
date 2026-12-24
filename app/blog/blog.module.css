@@ -1,0 +1,222 @@
+.index {
+  margin-top: 56px;
+  animation: rise 600ms var(--ease-out) both;
+}
+
+.lead {
+  margin-bottom: 40px;
+  font-size: 1.375rem;
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+  color: var(--muted);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.article {
+  margin-top: 72px;
+}
+
+.article h1 {
+  /* As wide as its text, so the title keeps its shape on the way from the list. */
+  width: fit-content;
+  font-size: 1.875rem;
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.meta button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-right: -12px;
+  padding-inline: 12px;
+  transition:
+    color 150ms ease,
+    scale 150ms var(--ease-out);
+}
+
+.meta button:active {
+  scale: 0.96;
+}
+
+.meta button[data-status="copied"] {
+  color: var(--ink);
+}
+
+.meta,
+.prose,
+.reply {
+  animation: rise 600ms 80ms var(--ease-out) both;
+}
+
+.prose {
+  margin-top: 28px;
+  color: color-mix(in oklab, var(--ink) 86%, var(--paper));
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.prose > * + * {
+  margin-top: 20px;
+}
+
+.prose > h2 {
+  position: relative;
+  margin-top: 52px;
+  color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  letter-spacing: -0.012em;
+}
+
+.prose > h2 + * {
+  margin-top: 12px;
+}
+
+/* Every heading is a link to itself; the sign waits in the margin. */
+.prose > h2 a::before {
+  content: "#";
+  position: absolute;
+  right: calc(100% + 8px);
+  color: var(--muted);
+  font-weight: 400;
+  opacity: 0;
+  translate: 6px 0;
+  transition:
+    opacity 150ms ease,
+    translate 220ms var(--ease-out);
+}
+
+.prose > h2 a:focus-visible::before {
+  opacity: 1;
+  translate: none;
+}
+
+.prose strong {
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.prose :not(pre) > code {
+  padding: 0.15em 0.4em;
+  border-radius: 5px;
+  background: var(--fill);
+  color: var(--ink);
+  font: 0.86em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.prose > :is(ul, ol) {
+  display: grid;
+  gap: 10px;
+}
+
+.prose > ul > li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.prose > ul > li::before {
+  content: "";
+  position: absolute;
+  top: 0.85em;
+  left: 0;
+  width: 8px;
+  height: 1px;
+  background: var(--underline);
+}
+
+.prose > ol {
+  padding-left: 1.4em;
+}
+
+.prose > ol > li::marker {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.prose blockquote {
+  margin-block: 32px;
+  color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+}
+
+.prose hr {
+  height: 1px;
+  margin-block: 40px;
+  border: 0;
+  background: var(--line);
+}
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.reply {
+  margin-top: 40px;
+}
+
+.more {
+  margin-top: 88px;
+}
+
+.more > h2 {
+  margin-bottom: 16px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .prose > h2 a:hover::before {
+    opacity: 1;
+    translate: none;
+  }
+
+  .meta button:hover {
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 640px) {
+  .index {
+    margin-top: 40px;
+  }
+
+  .lead {
+    margin-bottom: 32px;
+    font-size: 1.25rem;
+  }
+
+  .article {
+    margin-top: 52px;
+  }
+
+  .article h1 {
+    font-size: 1.625rem;
+  }
+
+  .more {
+    margin-top: 68px;
+  }
+}

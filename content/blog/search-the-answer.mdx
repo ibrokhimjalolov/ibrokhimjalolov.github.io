@@ -1,0 +1,55 @@
+export const meta = {
+  title: "Search the answer, not the array",
+  description: "Binary search is most useful when there is nothing sorted in sight.",
+  date: "2026-12-17",
+  sample: true,
+};
+
+Binary search is usually taught on a sorted list, which hides what it really needs. It needs a yes-or-no question whose answer flips once.
+
+Is the server fast enough with this many workers? Does the text fit at this font size? Can the trucks deliver everything in this many days? For small values the answer is no, from some point on it is yes, and the flip is what you are looking for.
+
+## One loop to remember
+
+Keep two bounds. Everything at or below `lo` is known to fail, everything at or above `hi` is known to work. Stop when they touch.
+
+```go
+// firstTrue returns the smallest x in (lo, hi] for which ok(x) holds.
+func firstTrue(lo, hi int, ok func(int) bool) int {
+	for hi-lo > 1 {
+		mid := lo + (hi-lo)/2
+		if ok(mid) {
+			hi = mid
+		} else {
+			lo = mid
+		}
+	}
+	return hi
+}
+```
+
+There is no `mid + 1` and no `mid - 1`, so there is nothing to get wrong. The invariant does the work: `lo` always fails, `hi` always works.
+
+## An example
+
+Packages must ship in order within a number of days. What is the smallest truck that can do it? Finding that capacity directly is awkward. Checking one capacity is a short greedy loop.
+
+```go
+func fits(weights []int, days, capacity int) bool {
+	used, load := 1, 0
+	for _, w := range weights {
+		if load+w > capacity {
+			used++
+			load = 0
+		}
+		load += w
+	}
+	return used <= days
+}
+```
+
+The lower bound is one less than the heaviest package, which certainly fails. The upper bound is the total weight, which certainly works. The search calls the check about thirty times for a range of a billion.
+
+## When it does not apply
+
+The question has to flip only once. If a larger value can turn a yes back into a no, the loop still ends and still returns a number, and the number means nothing. It is worth saying out loud why the answer is monotonic before writing the loop.

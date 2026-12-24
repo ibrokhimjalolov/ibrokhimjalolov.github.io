@@ -1,0 +1,83 @@
+{
+  "username": "IbrokhimJalolov",
+  "synced_at": "2026-12-24T03:16:24+00:00",
+  "solved": {
+    "all": 432,
+    "easy": 118,
+    "medium": 255,
+    "hard": 59
+  },
+  "streak": 3,
+  "active_days": 16,
+  "contest_rating": 1526.938189649209,
+  "calendar": {
+    "1768262400": 8,
+    "1773532800": 19,
+    "1773619200": 2,
+    "1773792000": 2,
+    "1786492800": 2,
+    "1787011200": 3,
+    "1787097600": 2,
+    "1787270400": 1,
+    "1787356800": 1,
+    "1787443200": 4,
+    "1787616000": 3,
+    "1787702400": 1,
+    "1788307200": 1,
+    "1788652800": 7,
+    "1790467200": 3,
+    "1792800000": 1
+  },
+  "recent": [
+    {
+      "title": "Count Days Spent Together",
+      "slug": "count-days-spent-together",
+      "timestamp": 1792817814
+    },
+    {
+      "title": "Maximum Equal Adjacent Pairs After at Most One Replacement",
+      "slug": "maximum-equal-adjacent-pairs-after-at-most-one-replacement",
+      "timestamp": 1790479629
+    },
+    {
+      "title": "Rearrange Array by Removing Distinct Values",
+      "slug": "rearrange-array-by-removing-distinct-values",
+      "timestamp": 1790476720
+    },
+    {
+      "title": "Count Good Cyclic Rotations",
+      "slug": "count-good-cyclic-rotations",
+      "timestamp": 1788662790
+    },
+    {
+      "title": "Count Rotations With Exactly K Equal Adjacent Pairs",
+      "slug": "count-rotations-with-exactly-k-equal-adjacent-pairs",
+      "timestamp": 1788662346
+    },
+    {
+      "title": "Construct Uniform Parity Array I",
+      "slug": "construct-uniform-parity-array-i",
+      "timestamp": 1788355353
+    },
+    {
+      "title": "Shortest and Lexicographically Smallest Beautiful String",
+      "slug": "shortest-and-lexicographically-smallest-beautiful-string",
+      "timestamp": 1787714766
+    },
+    {
+      "title": "Valid K-Unique Subarrays I",
+      "slug": "valid-k-unique-subarrays-i",
+      "timestamp": 1787669206
+    },
+    {
+      "title": "Smallest Missing Multiple of K",
+      "slug": "smallest-missing-multiple-of-k",
+      "timestamp": 1787625815
+    },
+    {
+      "title": "Longest Subarray With at Most K Distinct Prime Factors",
+      "slug": "longest-subarray-with-at-most-k-distinct-prime-factors",
+      "timestamp": 1787453797
+    }
+  ]
+}
