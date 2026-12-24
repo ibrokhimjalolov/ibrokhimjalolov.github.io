@@ -1,14 +1,14 @@
 {
   "username": "IbrokhimJalolov",
-  "synced_at": "2026-12-24T03:16:24+00:00",
+  "synced_at": "2026-12-24T10:39:45+00:00",
   "solved": {
-    "all": 432,
+    "all": 433,
     "easy": 118,
-    "medium": 255,
+    "medium": 256,
     "hard": 59
   },
   "streak": 3,
-  "active_days": 16,
+  "active_days": 17,
   "contest_rating": 1526.938189649209,
   "calendar": {
     "1768262400": 8,
@@ -26,9 +26,15 @@
     "1788307200": 1,
     "1788652800": 7,
     "1790467200": 3,
-    "1792800000": 1
+    "1792800000": 1,
+    "1798070400": 2
   },
   "recent": [
+    {
+      "title": "Bulb Switcher",
+      "slug": "bulb-switcher",
+      "timestamp": 1798083798
+    },
     {
       "title": "Count Days Spent Together",
       "slug": "count-days-spent-together",
@@ -73,11 +79,6 @@
       "title": "Smallest Missing Multiple of K",
       "slug": "smallest-missing-multiple-of-k",
       "timestamp": 1787625815
-    },
-    {
-      "title": "Longest Subarray With at Most K Distinct Prime Factors",
-      "slug": "longest-subarray-with-at-most-k-distinct-prime-factors",
-      "timestamp": 1787453797
     }
   ]
 }
