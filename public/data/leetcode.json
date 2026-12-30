@@ -1,14 +1,14 @@
 {
   "username": "IbrokhimJalolov",
-  "synced_at": "2026-12-30T06:31:05+00:00",
+  "synced_at": "2026-12-30T15:13:04+00:00",
   "solved": {
-    "all": 433,
-    "easy": 118,
+    "all": 434,
+    "easy": 119,
     "medium": 256,
     "hard": 59
   },
   "streak": 3,
-  "active_days": 17,
+  "active_days": 18,
   "contest_rating": 1526.938189649209,
   "calendar": {
     "1768262400": 8,
@@ -27,9 +27,15 @@
     "1788652800": 7,
     "1790467200": 3,
     "1792800000": 1,
-    "1798070400": 2
+    "1798070400": 2,
+    "1798588800": 1
   },
   "recent": [
+    {
+      "title": "Kth Distinct String in an Array",
+      "slug": "kth-distinct-string-in-an-array",
+      "timestamp": 1798643044
+    },
     {
       "title": "Bulb Switcher",
       "slug": "bulb-switcher",
@@ -74,11 +80,6 @@
       "title": "Valid K-Unique Subarrays I",
       "slug": "valid-k-unique-subarrays-i",
       "timestamp": 1787669206
-    },
-    {
-      "title": "Smallest Missing Multiple of K",
-      "slug": "smallest-missing-multiple-of-k",
-      "timestamp": 1787625815
     }
   ]
 }
