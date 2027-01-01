@@ -1,16 +1,17 @@
 {
   "username": "IbrokhimJalolov",
-  "synced_at": "2026-12-31T18:47:22+00:00",
+  "synced_at": "2027-01-01T08:22:29+00:00",
   "solved": {
-    "all": 434,
-    "easy": 119,
+    "all": 435,
+    "easy": 120,
     "medium": 256,
     "hard": 59
   },
   "streak": 3,
-  "active_days": 18,
+  "active_days": 19,
   "contest_rating": 1526.938189649209,
   "calendar": {
+    "1798761600": 1,
     "1768262400": 8,
     "1773532800": 19,
     "1773619200": 2,
@@ -31,6 +32,11 @@
     "1798588800": 1
   },
   "recent": [
+    {
+      "title": "First Bad Version",
+      "slug": "first-bad-version",
+      "timestamp": 1798782173
+    },
     {
       "title": "Kth Distinct String in an Array",
       "slug": "kth-distinct-string-in-an-array",
@@ -75,11 +81,6 @@
       "title": "Shortest and Lexicographically Smallest Beautiful String",
       "slug": "shortest-and-lexicographically-smallest-beautiful-string",
       "timestamp": 1787714766
-    },
-    {
-      "title": "Valid K-Unique Subarrays I",
-      "slug": "valid-k-unique-subarrays-i",
-      "timestamp": 1787669206
     }
   ]
 }
